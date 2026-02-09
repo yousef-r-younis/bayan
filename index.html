@@ -225,6 +225,25 @@
                 opacity: 0.1;
             }
         }
+        /* Language selector and RTL support */
+        .header { position: relative; }
+        .lang-select {
+            position: absolute;
+            top: 12px;
+            right: 20px;
+        }
+        .lang-select select {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            font-size: 0.95rem;
+        }
+        body[dir="rtl"] {
+            direction: rtl;
+            text-align: right;
+        }
+        body[dir="rtl"] .lang-select { right: auto; left: 20px; }
     </style>
 </head>
 <body>
@@ -264,6 +283,12 @@
     <div class="container">
         <!-- Header -->
         <div class="header">
+            <div class="lang-select">
+                <select id="lang-select" aria-label="Language selector">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
             <h1>Welcome Hasan & Husein! 💙💙</h1>
             <p class="subtitle">Bayan & Issa's Twin Hospital Checklist</p>
             <p class="tagline">Everything you need for the big day</p>
@@ -322,7 +347,7 @@
     </div>
 
     <script>
-        const checklistData = {
+        const checklistDataEn = {
             bayan: [
                 {
                     category: "Documents & Essentials",
@@ -424,6 +449,119 @@
             ]
         };
 
+        // Arabic translations (basic/concise)
+        const checklistDataAr = {
+            bayan: [
+                {
+                    category: "المستندات والأشياء الأساسية",
+                    items: [
+                        "الهوية / جواز السفر", "أوراق دخول المستشفى", "وثائق التأمين",
+                        "سجلات الحمل و الموجات فوق الصوتية", "خطة الولادة", "معلومات طبيبك",
+                        "المحفظة (نقد + بطاقات)", "الهاتف و كابل شحن طويل", "باور بنك", "نظارات/عدسات"
+                    ]
+                },
+                {
+                    category: "الملابس",
+                    items: [
+                        "قمصان نوم (2-3، بفتحة أمامية)", "روب", "حمالات صدر للرضاعة (2-3)",
+                        "سراويل داخلية عالية الخصر", "جوارب مانعة للانزلاق", "شبشب",
+                        "ملابس الخروج", "كارديغان خفيف", "حزام دعم البطن"
+                    ]
+                },
+                {
+                    category: "مستلزمات النظافة",
+                    items: [
+                        "فرشاة ومعجون أسنان", "شامبو وبلسم", "غسول للجسم",
+                        "غسول للوجه", "مزيل عرق", "بلسم الشفاه", "مرطب",
+                        "فرشاة شعر ورباط شعر", "مناديل مبللة", "مطهر يدين", "منشفة"
+                    ]
+                },
+                {
+                    category: "ما بعد الولادة والراحة",
+                    items: [
+                        "فوط ما بعد الولادة (كافية)", "فوط للرضاعة", "كريم الحلمات",
+                        "بخاخ موضعى", "مضخة حليب", "قناع للعين", "سدادات أذن",
+                        "وسادة", "زجاجة ماء", "وجبات خفيفة"
+                    ]
+                }
+            ],
+            hasan: [
+                {
+                    category: "الملابس",
+                    items: ["بزة داخلية (2-3)", "ملابس نوم (1-2)", "جوارب", "قفازات", "قبعة", "ملابس الخروج"]
+                },
+                {
+                    category: "الأشياء الأساسية",
+                    items: ["حفاضات (حديثي الولادة)", "مناديل مبللة", "كريم للحفاض", "بطانية ملفوفة", "لهاية", "مبرد أظافر"]
+                }
+            ],
+            husein: [
+                {
+                    category: "الملابس",
+                    items: ["بزة داخلية (2-3)", "ملابس نوم (1-2)", "جوارب", "قفازات", "قبعة", "ملابس الخروج"]
+                },
+                {
+                    category: "الأشياء الأساسية",
+                    items: ["حفاضات", "مناديل مبللة", "كريم للحفاض", "بطانية", "لهاية", "مبرد أظافر"]
+                }
+            ],
+            issa: [
+                {
+                    category: "الملابس و النظافة",
+                    items: ["ملابس مريحة (2-3)", "ملابس نوم", "ملابس داخلية وجوارب", "هودي/جاكيت", "أحذية مريحة", "فرشاة ومعجون", "مزيل عرق", "غسول وجه", "منشفة"]
+                },
+                {
+                    category: "التقنية والراحة",
+                    items: ["هاتف وشاحن", "باور بنك", "محفظة", "وجبات خفيفة و زجاجة ماء", "سماعات"]
+                }
+            ],
+            extras: [
+                {
+                    category: "يوم الخروج",
+                    items: ["حزمتان لمقاعد السيارة (مركبة)", "أغطية لمقاعد السيارة", "كاميرا / هاتف مشحون", "بطاقات شكر للممرضات"]
+                },
+                {
+                    category: "للضرورة",
+                    items: ["حفاضات ومناديل إضافية", "بطانيات إضافية", "أكياس قمامة", "حقيبة فارغة لمستلزمات المستشفى", "قمصان بأزرار (في حال قيصرية)", "أكياس تخزين حليب"]
+                }
+            ]
+        };
+
+        const uiText = {
+            en: {
+                title: "Welcome Hasan & Husein! 💙💙",
+                subtitle: "Bayan & Issa's Twin Hospital Checklist",
+                tagline: "Everything you need for the big day",
+                section: {
+                    bayan: "Bayan's Hospital Bag",
+                    hasan: "Hasan's Hospital Bag",
+                    husein: "Husein's Hospital Bag",
+                    issa: "Issa's Hospital Bag",
+                    extras: "Going Home & Extras"
+                },
+                excludeBtn: "Don't need",
+                undoBtn: "Undo"
+            },
+            ar: {
+                title: "مرحباً حسن وحسين! 💙💙",
+                subtitle: "قائمة تجهيز مستشفى لبَيان وإصا",
+                tagline: "كل ما تحتاجينه ليوم الولادة",
+                section: {
+                    bayan: "حقيبة مستشفى بيان",
+                    hasan: "حقيبة حسن",
+                    husein: "حقيبة حسين",
+                    issa: "حقيبة عيسى",
+                    extras: "الخروج و مستلزمات إضافية"
+                },
+                excludeBtn: "لا أحتاج",
+                undoBtn: "تراجع"
+            }
+        };
+
+        // current language/data
+        let lang = localStorage.getItem('siteLang') || 'en';
+        let currentChecklistData = (lang === 'ar') ? checklistDataAr : checklistDataEn;
+
         // Load saved state
         let checkedItems = JSON.parse(localStorage.getItem('hospitalChecklist') || '{}');
         let excludedItems = JSON.parse(localStorage.getItem('excludedItems') || '{}');
@@ -480,7 +618,7 @@
 
                     const button = document.createElement('button');
                     button.className = 'exclude-btn' + (isExcluded ? ' excluded' : '');
-                    button.textContent = isExcluded ? 'Undo' : "Don't need";
+                    button.textContent = isExcluded ? uiText[lang].undoBtn : uiText[lang].excludeBtn;
                     button.addEventListener('click', () => toggleExclude(id));
 
                     itemDiv.appendChild(checkbox);
@@ -495,12 +633,47 @@
         }
 
         function renderAll() {
-            renderSection('bayan-section', checklistData.bayan);
-            renderSection('hasan-section', checklistData.hasan);
-            renderSection('husein-section', checklistData.husein);
-            renderSection('issa-section', checklistData.issa);
-            renderSection('extras-section', checklistData.extras);
+            renderSection('bayan-section', currentChecklistData.bayan);
+            renderSection('hasan-section', currentChecklistData.hasan);
+            renderSection('husein-section', currentChecklistData.husein);
+            renderSection('issa-section', currentChecklistData.issa);
+            renderSection('extras-section', currentChecklistData.extras);
         }
+
+        // Language toggle functions
+        function applyLanguage(selected) {
+            lang = selected;
+            localStorage.setItem('siteLang', lang);
+            document.documentElement.lang = (lang === 'ar') ? 'ar' : 'en';
+            document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            currentChecklistData = (lang === 'ar') ? checklistDataAr : checklistDataEn;
+
+            // update header texts
+            document.querySelector('.header h1').textContent = uiText[lang].title;
+            document.querySelector('.header .subtitle').textContent = uiText[lang].subtitle;
+            document.querySelector('.header .tagline').textContent = uiText[lang].tagline;
+
+            // update section headers titles
+            const sectionHeaders = document.querySelectorAll('.section .section-header > span:nth-child(2)');
+            if (sectionHeaders && sectionHeaders.length >= 5) {
+                sectionHeaders[0].textContent = uiText[lang].section.bayan;
+                sectionHeaders[1].textContent = uiText[lang].section.hasan;
+                sectionHeaders[2].textContent = uiText[lang].section.husein;
+                sectionHeaders[3].textContent = uiText[lang].section.issa;
+                sectionHeaders[4].textContent = uiText[lang].section.extras;
+            }
+
+            // update existing buttons text by re-rendering
+            renderAll();
+        }
+
+        // initialize language selector
+        const langSelect = document.getElementById('lang-select');
+        langSelect.value = lang;
+        langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+
+        // ensure initial language applied
+        applyLanguage(lang);
 
         renderAll();
     </script>
