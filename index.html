@@ -263,6 +263,20 @@
         @media (max-width: 420px) {
             .gallery img { height: 180px; }
         }
+        /* Images inside sections (scattered between categories) */
+        .section-image {
+            display: flex;
+            justify-content: center;
+            padding: 12px 20px;
+        }
+        .section-image img {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+        }
     </style>
 </head>
 <body>
@@ -697,6 +711,50 @@
             renderSection('extras-section', currentChecklistData.extras);
         }
 
+        // Scatter images across the rendered sections.
+        function scatterImagesAcrossSections() {
+            const sections = ['bayan-section','hasan-section','husein-section','issa-section','extras-section'];
+            // prepare image elements
+            const imgs = imageFiles.map(name => {
+                const i = document.createElement('img');
+                i.loading = 'lazy';
+                i.alt = name.replace(/\.(jpe?g|png|webp)$/i, '');
+                i.src = 'images/' + encodeURIComponent(name);
+                return i;
+            });
+
+            let imgIndex = 0;
+            // clear any previous scattered images
+            document.querySelectorAll('.section-image').forEach(n => n.remove());
+
+            // First pass: insert one image after each category when available
+            sections.forEach(secId => {
+                const container = document.getElementById(secId);
+                if (!container) return;
+                const categories = Array.from(container.querySelectorAll('.category'));
+                for (let i = 0; i < categories.length && imgIndex < imgs.length; i++) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'section-image';
+                    wrapper.appendChild(imgs[imgIndex++]);
+                    categories[i].parentNode.insertBefore(wrapper, categories[i].nextSibling);
+                }
+            });
+
+            // Second pass: if images remain, append one per section until exhausted
+            let secIdx = 0;
+            while (imgIndex < imgs.length && secIdx < 1000) {
+                const secId = sections[secIdx % sections.length];
+                const container = document.getElementById(secId);
+                if (container) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'section-image';
+                    wrapper.appendChild(imgs[imgIndex++]);
+                    container.appendChild(wrapper);
+                }
+                secIdx++;
+            }
+        }
+
         // Language toggle functions
         function applyLanguage(selected) {
             lang = selected;
@@ -722,6 +780,8 @@
 
             // update existing buttons text by re-rendering
             renderAll();
+            // re-scatter images after re-render
+            scatterImagesAcrossSections();
         }
 
         // initialize language selector
@@ -732,9 +792,10 @@
         // ensure initial language applied
         applyLanguage(lang);
 
-        // render gallery then checklist
+        // render gallery then checklist, then scatter images
         renderGallery();
         renderAll();
+        scatterImagesAcrossSections();
     </script>
 </body>
 </html>
