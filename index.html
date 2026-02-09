@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayan's Twin Boys Hospital Checklist 💙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 50%, #f3e8ff 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .photo-placeholder {
+            position: absolute;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 4px solid white;
+            opacity: 0.2;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 32px;
+            overflow: hidden;
+        }
+
+        .photo-placeholder:hover {
+            opacity: 0.4;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+
+        .header .tagline {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .section-header.pink { background: #fce7f3; }
+        .section-header.blue { background: #dbeafe; }
+        .section-header.purple { background: #f3e8ff; }
+        .section-header.green { background: #d1fae5; }
+
+        .section-content {
+            padding: 24px;
+        }
+
+        .category {
+            margin-bottom: 24px;
+        }
+
+        .category:last-child {
+            margin-bottom: 0;
+        }
+
+        .category h3 {
+            font-size: 1.125rem;
+            color: #374151;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+            background: rgba(239, 246, 255, 0.5);
+        }
+
+        .item:hover:not(.excluded) {
+            background: rgba(219, 234, 254, 0.5);
+        }
+
+        .item.excluded {
+            background: #f3f4f6;
+            opacity: 0.4;
+        }
+
+        .item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #3b82f6;
+        }
+
+        .item input[type="checkbox"]:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .item-text {
+            flex: 1;
+            color: #374151;
+        }
+
+        .item-text.checked {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .item-text.excluded {
+            text-decoration: line-through;
+        }
+
+        .exclude-btn {
+            padding: 4px 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .exclude-btn:hover {
+            background: #fecaca;
+        }
+
+        .exclude-btn.excluded {
+            background: #d1d5db;
+            color: #6b7280;
+        }
+
+        .exclude-btn.excluded:hover {
+            background: #9ca3af;
+        }
+
+        .footer {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            color: #6b7280;
+            font-size: 1.125rem;
+            margin-bottom: 8px;
+        }
+
+        .footer .tagline {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.75rem;
+            }
+            .photo-placeholder {
+                opacity: 0.1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Photo Placeholders -->
+    <div class="photo-placeholder" style="top: 5%; left: 5%; width: 128px; height: 128px; rotate: -3deg;">
+        📷
+        <!-- Replace with: <img src="photo1.jpg" alt=""> -->
+    </div>
+    <div class="photo-placeholder" style="top: 15%; right: 8%; width: 112px; height: 112px; rotate: 4deg;">
+        📷
+    </div>
+    <div class="photo-placeholder" style="top: 30%; left: 3%; width: 144px; height: 144px; rotate: 2deg;">
+        📷
+    </div>
+    <div class="photo-placeholder" style="top: 45%; right: 5%; width: 128px; height: 128px; rotate: -5deg;">
+        📷
+    </div>
+    <div class="photo-placeholder" style="top: 60%; left: 7%; width: 112px; height: 112px; rotate: 3deg;">
+        📷
+    </div>
+    <div class="photo-placeholder" style="top: 72%; right: 6%; width: 136px; height: 136px; rotate: -2deg;">
+        📷
+    </div>
+    <div class="photo-placeholder" style="top: 85%; left: 4%; width: 120px; height: 120px; rotate: 5deg;">
+        📷
+    </div>
+    <div class="photo-placeholder" style="top: 25%; left: 50%; width: 144px; height: 144px; rotate: -4deg; transform: translateX(-50%);">
+        📷
+    </div>
+    <div class="photo-placeholder" style="top: 55%; left: 50%; width: 128px; height: 128px; rotate: 3deg; transform: translateX(-50%);">
+        📷
+    </div>
+    <div class="photo-placeholder" style="top: 92%; left: 50%; width: 112px; height: 112px; rotate: -3deg; transform: translateX(-50%);">
+        📷
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Welcome Hasan & Husein! 💙💙</h1>
+            <p class="subtitle">Bayan & Issa's Twin Hospital Checklist</p>
+            <p class="tagline">Everything you need for the big day</p>
+        </div>
+
+        <!-- Bayan's Bag -->
+        <div class="section">
+            <div class="section-header pink">
+                <span>❤️</span>
+                <span>Bayan's Hospital Bag</span>
+            </div>
+            <div class="section-content" id="bayan-section"></div>
+        </div>
+
+        <!-- Hasan's Bag -->
+        <div class="section">
+            <div class="section-header blue">
+                <span>👶</span>
+                <span>Hasan's Hospital Bag</span>
+            </div>
+            <div class="section-content" id="hasan-section"></div>
+        </div>
+
+        <!-- Husein's Bag -->
+        <div class="section">
+            <div class="section-header blue">
+                <span>👶</span>
+                <span>Husein's Hospital Bag</span>
+            </div>
+            <div class="section-content" id="husein-section"></div>
+        </div>
+
+        <!-- Issa's Bag -->
+        <div class="section">
+            <div class="section-header purple">
+                <span>👤</span>
+                <span>Issa's Hospital Bag</span>
+            </div>
+            <div class="section-content" id="issa-section"></div>
+        </div>
+
+        <!-- Going Home -->
+        <div class="section">
+            <div class="section-header green">
+                <span>🏠</span>
+                <span>Going Home & Extras</span>
+            </div>
+            <div class="section-content" id="extras-section"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Made with love for Bayan, Issa, Hasan & Husein 💙</p>
+            <p class="tagline">Your journey as a family of four begins soon!</p>
+        </div>
+    </div>
+
+    <script>
+        const checklistData = {
+            bayan: [
+                {
+                    category: "Documents & Essentials",
+                    items: [
+                        "ID / Passport", "Hospital admission papers", "Insurance documents",
+                        "Prenatal records & ultrasounds", "Birth plan", "Doctor's contact info",
+                        "Wallet (cash + cards)", "Phone & long charging cable", "Power bank", "Glasses / contacts"
+                    ]
+                },
+                {
+                    category: "Clothing",
+                    items: [
+                        "Nightgowns (2-3, front-opening)", "Robe", "Nursing bras (2-3)",
+                        "High-waist underwear", "Anti-slip socks", "Slippers",
+                        "Going-home outfit", "Light cardigan", "Belly support band"
+                    ]
+                },
+                {
+                    category: "Toiletries",
+                    items: [
+                        "Toothbrush & toothpaste", "Shampoo & conditioner", "Body wash",
+                        "Face wash", "Deodorant", "Lip balm", "Moisturizer",
+                        "Hairbrush & hair ties", "Wet wipes", "Hand sanitizer", "Towel"
+                    ]
+                },
+                {
+                    category: "Post-Birth & Comfort",
+                    items: [
+                        "Maternity pads (extra)", "Nursing pads", "Nipple cream",
+                        "Perineal spray", "Breast pump", "Eye mask", "Earplugs",
+                        "Pillow", "Water bottle", "Snacks (protein bars, nuts, dates)"
+                    ]
+                }
+            ],
+            hasan: [
+                {
+                    category: "Clothing",
+                    items: [
+                        "Onesies (2-3)", "Sleepers (1-2)", "Socks", "Mittens",
+                        "Hat", "Going-home outfit (preemie + newborn sizes)"
+                    ]
+                },
+                {
+                    category: "Essentials",
+                    items: [
+                        "Diapers (preemie & newborn)", "Baby wipes", "Diaper cream",
+                        "Swaddle blanket", "Pacifiers", "Nail file"
+                    ]
+                }
+            ],
+            husein: [
+                {
+                    category: "Clothing",
+                    items: [
+                        "Onesies (2-3)", "Sleepers (1-2)", "Socks", "Mittens",
+                        "Hat", "Going-home outfit (preemie + newborn sizes)"
+                    ]
+                },
+                {
+                    category: "Essentials",
+                    items: [
+                        "Diapers (preemie & newborn)", "Baby wipes", "Diaper cream",
+                        "Swaddle blanket", "Pacifiers", "Nail file"
+                    ]
+                }
+            ],
+            issa: [
+                {
+                    category: "Clothing & Toiletries",
+                    items: [
+                        "Comfortable outfits (2-3)", "Sleepwear", "Underwear & socks",
+                        "Hoodie / jacket", "Comfortable shoes", "Toothbrush & toothpaste",
+                        "Deodorant", "Face wash", "Towel"
+                    ]
+                },
+                {
+                    category: "Tech & Comfort",
+                    items: [
+                        "Phone & charger", "Power bank", "Wallet", "Snacks & water bottle", "Headphones"
+                    ]
+                }
+            ],
+            extras: [
+                {
+                    category: "Discharge Day",
+                    items: [
+                        "2 infant car seats (installed)", "Car seat covers",
+                        "Camera / phone fully charged", "Thank you cards for nurses"
+                    ]
+                },
+                {
+                    category: "Just in Case",
+                    items: [
+                        "Extra diapers & wipes", "Extra blankets", "Trash bags",
+                        "Empty bag for hospital supplies", "Button-down shirts (if C-section)",
+                        "Breast milk storage bags"
+                    ]
+                }
+            ]
+        };
+
+        // Load saved state
+        let checkedItems = JSON.parse(localStorage.getItem('hospitalChecklist') || '{}');
+        let excludedItems = JSON.parse(localStorage.getItem('excludedItems') || '{}');
+
+        function saveState() {
+            localStorage.setItem('hospitalChecklist', JSON.stringify(checkedItems));
+            localStorage.setItem('excludedItems', JSON.stringify(excludedItems));
+        }
+
+        function toggleCheck(id) {
+            checkedItems[id] = !checkedItems[id];
+            saveState();
+            renderAll();
+        }
+
+        function toggleExclude(id) {
+            excludedItems[id] = !excludedItems[id];
+            if (checkedItems[id]) {
+                checkedItems[id] = false;
+            }
+            saveState();
+            renderAll();
+        }
+
+        function renderSection(sectionId, data) {
+            const container = document.getElementById(sectionId);
+            container.innerHTML = '';
+
+            data.forEach((category, catIdx) => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category';
+
+                const categoryTitle = document.createElement('h3');
+                categoryTitle.textContent = category.category;
+                categoryDiv.appendChild(categoryTitle);
+
+                category.items.forEach((item, itemIdx) => {
+                    const id = `${sectionId}-${catIdx}-${itemIdx}`;
+                    const isChecked = checkedItems[id] || false;
+                    const isExcluded = excludedItems[id] || false;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'item' + (isExcluded ? ' excluded' : '');
+
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = isChecked;
+                    checkbox.disabled = isExcluded;
+                    checkbox.addEventListener('change', () => toggleCheck(id));
+
+                    const text = document.createElement('span');
+                    text.className = 'item-text' + (isChecked ? ' checked' : '') + (isExcluded ? ' excluded' : '');
+                    text.textContent = item;
+
+                    const button = document.createElement('button');
+                    button.className = 'exclude-btn' + (isExcluded ? ' excluded' : '');
+                    button.textContent = isExcluded ? 'Undo' : "Don't need";
+                    button.addEventListener('click', () => toggleExclude(id));
+
+                    itemDiv.appendChild(checkbox);
+                    itemDiv.appendChild(text);
+                    itemDiv.appendChild(button);
+
+                    categoryDiv.appendChild(itemDiv);
+                });
+
+                container.appendChild(categoryDiv);
+            });
+        }
+
+        function renderAll() {
+            renderSection('bayan-section', checklistData.bayan);
+            renderSection('hasan-section', checklistData.hasan);
+            renderSection('husein-section', checklistData.husein);
+            renderSection('issa-section', checklistData.issa);
+            renderSection('extras-section', checklistData.extras);
+        }
+
+        renderAll();
+    </script>
+</body>
+</html>
